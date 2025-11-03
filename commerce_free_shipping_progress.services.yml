@@ -1,0 +1,8 @@
+services:
+  commerce_free_shipping_progress.progress_calculator:
+    class: Drupal\commerce_free_shipping_progress\Service\ProgressCalculator
+    arguments:
+      - '@entity_type.manager'
+      - '@current_user'
+      - '@commerce_store.current_store'
+      - '@commerce_price.currency_formatter'

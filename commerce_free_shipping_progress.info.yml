@@ -1,0 +1,12 @@
+name: 'Commerce Free Shipping Progress'
+type: module
+description: 'Shows a cart progress to free shipping with a configurable threshold.'
+core_version_requirement: ^11
+package: Commerce
+dependencies:
+  - drupal:commerce
+  - drupal:commerce_cart
+  - drupal:commerce_price
+  - drupal:commerce_store
+  - drupal:commerce_shipping
+  - drupal:commerce_promotion

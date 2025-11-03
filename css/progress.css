@@ -1,0 +1,28 @@
+.c-free-shipping-progress {
+  padding: 10px 15px;
+  background: #F7F7F7;
+}
+
+.c-free-shipping-progress .c-fsp-bar {
+  background: #EEEEEE;
+  border-radius: .2em;
+  overflow: hidden;
+  height: 10px;
+}
+
+.c-free-shipping-progress .c-fsp-bar-fill {
+  height: 2em;
+  background: #4CAF50;
+  transition: width .3s;
+}
+
+.c-free-shipping-progress .c-fsp-message {
+  margin-top: .5em;
+  font-size: 1em;
+}
+
+.c-free-shipping-progress .c-fsp-meta {
+  margin-top: .5em;
+  color: #717171;
+  font-size: .85em;
+}

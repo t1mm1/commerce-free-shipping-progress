@@ -1,0 +1,6 @@
+commerce_free_shipping_progress.settings:
+  title: 'Free shipping progress'
+  description: 'Configure free shipping progress threshold and messages.'
+  route_name: commerce_free_shipping_progress.settings
+  parent: commerce_shipping.configuration
+  weight: 25

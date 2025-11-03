@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\commerce_promotion\Entity\Promotion;
+
+/**
+ * @file
+ * Install/uninstall hooks.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function commerce_free_shipping_progress_install(): void {
+  $promotion = Promotion::create([
+    'name' => 'Free shipping over threshold',
+    'status' => TRUE,
+    'exclusive' => FALSE,
+    'require_coupon' => FALSE,
+    'order_types' => [],
+    'stores' => [],
+  ]);
+
+  // Set offer.
+  $promotion->set('offer', [
+    'target_plugin_id' => 'shipment_percentage_off',
+    'target_plugin_configuration' => [
+      'percentage' => '1',
+    ],
+  ]);
+
+  // Set conditions.
+  $promotion->set('conditions', [
+    [
+      'target_plugin_id' => 'free_shipping_progress_threshold_reached',
+      'target_plugin_configuration' => [],
+      'negated' => FALSE,
+    ],
+  ]);
+  $promotion->save();
+
+  // Set entity id into config.
+  $config = \Drupal::configFactory()->getEditable('commerce_free_shipping_progress.settings');
+  $config->set('created_promotion_id', $promotion->id());
+  $config->save();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function commerce_free_shipping_progress_uninstall(): void {
+  $config = \Drupal::config('commerce_free_shipping_progress.settings');
+  $created_promotion_id = (string) $config->get('created_promotion_id');
+  if (empty($created_promotion_id)) {
+    return;
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('commerce_promotion');
+  if ($promotion = $storage->load($created_promotion_id)) {
+    $promotion->delete();
+  }
+}

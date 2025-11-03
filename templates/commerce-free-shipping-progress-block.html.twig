@@ -1,0 +1,20 @@
+{#
+Variables:
+- reached (bool)
+- percent (float, 0..100)
+- message (string)
+- formatted: { threshold, current, remaining }
+#}
+<div class="c-free-shipping-progress" data-reached="{{ reached ? '1' : '0' }}">
+  <div class="c-fsp-bar">
+    <div class="c-fsp-bar-fill" style="width:{{ percent }}%;"></div>
+  </div>
+  <div class="c-fsp-message">
+    {{ message }}
+  </div>
+  {% if percent < 100 %}
+    <div class="c-fsp-meta">
+      <span>{{ 'Total'|t }}: {{ formatted.current }}</span><span> · </span><span>{{ 'Remain'|t }}: {{ formatted.threshold }}</span>
+    </div>
+  {% endif %}
+</div>

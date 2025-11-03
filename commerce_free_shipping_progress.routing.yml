@@ -1,0 +1,7 @@
+commerce_free_shipping_progress.settings:
+  path: '/admin/commerce/config/free-shipping-progress'
+  defaults:
+    _form: '\Drupal\commerce_free_shipping_progress\Form\SettingsForm'
+    _title: 'Free shipping progress'
+  requirements:
+    _permission: 'administer commerce free shipping progress'

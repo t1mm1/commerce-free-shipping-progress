@@ -1,0 +1,8 @@
+currency_code: 'USD'
+threshold_amount: '100.00'
+include_order_level_adjustments: false
+round_up_remaining: true
+message_below: 'Spend @remaining more to get free shipping.'
+message_reached: 'Now you a happy for free shipping!'
+promotion_id: 0
+created_promotion_id: 0
